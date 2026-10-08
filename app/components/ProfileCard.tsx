@@ -35,7 +35,7 @@ export default function ProfileCard({
   return (
     <>
       <motion.div
-        className="py-4 px-2 sm:p-6 flex flex-col items-center justify-center text-center w-full"
+        className="glass relative rounded-3xl px-5 py-7 sm:px-8 sm:py-9 flex flex-col items-center justify-center text-center w-full shadow-[0_20px_60px_-20px_rgba(16,185,129,0.25)]"
         variants={variants}
         initial="hidden"
         animate="visible"
@@ -45,20 +45,20 @@ export default function ProfileCard({
           onClick={() => setIsPreviewOpen(true)}
         >
           {/* Glowing background aura matching the SideRays colors */}
-          <div className="absolute -inset-1.5 bg-gradient-to-r from-[#10b981] to-[#34d399] rounded-full blur-lg opacity-40 group-hover:opacity-75 transition duration-500"></div>
+          <div className="absolute -inset-1.5 bg-gradient-to-r from-[#10b981] to-[#6ee7b7] rounded-full blur-lg opacity-50 group-hover:opacity-90 transition duration-500"></div>
           <img
             src={avatar}
-            width={110}
-            height={110}
-            className="relative rounded-full mx-auto border-2 border-white/20 shadow-2xl object-cover h-[110px] w-[110px] transition-transform duration-300 group-hover:scale-105"
+            width={120}
+            height={120}
+            className="relative rounded-full mx-auto border-2 border-emerald-400/60 shadow-2xl object-cover h-[104px] w-[104px] sm:h-[120px] sm:w-[120px] transition-transform duration-300 group-hover:scale-105"
             alt={name}
             loading="eager"
           />
         </div>
 
         <div className="flex flex-col space-y-2 w-full mt-4">
-          <h1 className="text-xl font-bold flex gap-2 items-center justify-center leading-none">
-            {name} <FaCircleCheck className="size-4 text-blue-400" />
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight flex gap-2 items-center justify-center leading-none">
+            {name} <FaCircleCheck className="size-4 text-emerald-400" />
           </h1>
 
           {/* Role Title */}
@@ -66,23 +66,23 @@ export default function ProfileCard({
             text={role}
             speed={5}
             delay={0}
-            color="#a1a1aa"
+            color="#6ee7b7"
             shineColor="#ffffff"
             spread={120}
             direction="left"
             yoyo={false}
             pauseOnHover={false}
             disabled={false}
-            className="font-semibold text-xs tracking-wider uppercase mt-2"
+            className="font-semibold text-[11px] sm:text-xs tracking-wider uppercase mt-2"
           />
 
           {/* Bio */}
-          <p className="text-zinc-300 text-sm leading-relaxed px-4 pt-1 drop-shadow-md">
+          <p className="text-zinc-400 text-sm leading-relaxed px-1 sm:px-4 pt-1">
             {bio}
           </p>
 
           {/* Social Icons (Moved below bio with wrap/gap styling) */}
-          <div className="flex flex-wrap gap-2.5 sm:gap-3.5 justify-center items-center pt-3 pb-1 w-full">
+          <div className="flex flex-wrap gap-2.5 sm:gap-3 justify-center items-center pt-4 w-full">
             {socials.map((socialLink, index) => (
               <Social key={index} platform={socialLink.platform} url={socialLink.url} icon={socialLink.icon} />
             ))}
@@ -106,7 +106,7 @@ export default function ProfileCard({
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-full max-h-[85vh] aspect-square rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-zinc-900 flex items-center justify-center p-1"
+              className="relative max-w-full max-h-[85vh] aspect-square rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#0b110e] flex items-center justify-center p-1"
             >
               <img
                 src={avatar}

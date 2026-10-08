@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     "Digital Creator",
     "Linktree",
     "Personal Links",
-    "LunasinYuk",
+    "UangkuApp",
     "Local Taste Coffee"
   ],
   authors: [{ name: "Syahreza Satria Alfath", url: "https://syahreza-satria.xyz" }],

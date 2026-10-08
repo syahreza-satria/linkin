@@ -77,8 +77,13 @@ export const links = [
     isHighlighted: false,
   },
   {
-    title: "LunasinYuk",
-    url: "https://script.google.com/macros/s/AKfycbxUdCnpESZKwHWgVn6Vv8QNSa1Bs5ZEIaEoQEVSrDQs0NHUtNlf2u-Uepoov2S2HUdd/exec",
+    title: "UangkuApp",
+    url: "https://script.google.com/macros/s/AKfycbxvLs-pq15ZO0HWHKIM8CPRxNcHq40e4yNypetxK-4MVmVx6OxWZ4-5sk0z2qzqarz0/exec",
+    icon: Globe,
+  },
+  {
+    title: "GaweTools",
+    url: "https://gawetools.vercel.app/",
     icon: Globe,
   },
   {

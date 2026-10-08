@@ -17,20 +17,20 @@ const LinkCard: React.FC<LinkCardProps> = ({ title, url, icon: Icon, isHighlight
       rel="noopener noreferrer"
       className={
         isHighlighted
-          ? "group relative flex items-center justify-between p-4 px-6 w-full bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-emerald-500/10 hover:from-emerald-500/15 hover:via-teal-500/10 hover:to-emerald-500/15 border-2 border-emerald-500/40 hover:border-emerald-500/60 rounded-2xl transition-all duration-300 backdrop-blur-md shadow-[0_0_15px_rgba(16,185,129,0.15)] hover:shadow-[0_0_25px_rgba(16,185,129,0.3)]"
-          : "group relative flex items-center justify-between p-4 px-6 w-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-emerald-500/35 rounded-2xl transition-all duration-300 backdrop-blur-md shadow-lg hover:shadow-[0_0_20px_rgba(16,185,129,0.08)]"
+          ? "group relative flex items-center justify-between p-3.5 px-4 sm:p-4 sm:px-5 w-full min-h-[64px] bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-emerald-500/10 hover:from-emerald-500/15 hover:via-teal-500/10 hover:to-emerald-500/15 border-2 border-emerald-500/40 hover:border-emerald-500/60 rounded-2xl transition-all duration-300 backdrop-blur-md shadow-[0_0_15px_rgba(16,185,129,0.15)] hover:shadow-[0_0_25px_rgba(16,185,129,0.3)]"
+          : "group relative flex items-center justify-between p-3.5 px-4 sm:p-4 sm:px-5 w-full min-h-[64px] glass hover:bg-emerald-500/[0.06] hover:border-emerald-500/40 rounded-2xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(16,185,129,0.08)]"
       }
       title={title}
       whileHover={{ y: -2, scale: 1.01 }}
       whileTap={{ scale: 0.99 }}
     >
       {isHighlighted && (
-        <span className="absolute -top-2.5 right-6 px-2.5 py-0.5 text-[9px] font-bold tracking-widest text-emerald-400 bg-[#061e14]/90 border border-emerald-500/40 rounded-full uppercase shadow-[0_0_10px_rgba(16,185,129,0.2)]">
+        <span className="absolute -top-2.5 right-5 px-2.5 py-0.5 text-[9px] font-bold tracking-widest text-emerald-400 bg-[#061e14]/90 border border-emerald-500/40 rounded-full uppercase shadow-[0_0_10px_rgba(16,185,129,0.2)]">
           Featured
         </span>
       )}
       
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
         {Icon && (
           <div className={
             isHighlighted
@@ -41,9 +41,9 @@ const LinkCard: React.FC<LinkCardProps> = ({ title, url, icon: Icon, isHighlight
           </div>
         )}
         <span className={
-          isHighlighted
-            ? "font-semibold text-emerald-200 group-hover:text-emerald-100 text-sm uppercase tracking-wider transition-colors duration-300"
-            : "font-medium text-white/90 group-hover:text-white text-sm uppercase tracking-wider transition-colors duration-300"
+          "truncate " + (isHighlighted
+            ? "font-semibold text-emerald-200 group-hover:text-emerald-100 text-sm sm:text-[15px] tracking-wide transition-colors duration-300"
+            : "font-medium text-white/90 group-hover:text-white text-sm sm:text-[15px] tracking-wide transition-colors duration-300")
         }>
           {title}
         </span>

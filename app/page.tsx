@@ -40,14 +40,14 @@ const itemVariants = {
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen w-full overflow-x-hidden bg-black text-white flex flex-col justify-between">
+    <main className="relative min-h-screen w-full overflow-x-hidden bg-base text-white flex flex-col justify-between">
       {/* Background - Fixed SideRays to cover entire viewport */}
       <div className="fixed inset-0 z-0">
         <SideRays
-          speed={2.5}
-          rayColor1="#EAB308"
-          rayColor2="#96c8ff"
-          intensity={2}
+          speed={2}
+          rayColor1="#10b981"
+          rayColor2="#064e3b"
+          intensity={1.6}
           spread={2}
           origin="top-right"
           tilt={0}
@@ -57,10 +57,12 @@ export default function Home() {
           opacity={1.0}
           className="absolute inset-0 w-full h-full"
         />
+        <div className="absolute inset-0 bg-grid" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(5,8,7,0)_0%,rgba(5,8,7,0.85)_100%)]" />
       </div>
 
       {/* Main Container */}
-      <div className="relative z-10 w-full max-w-xl mx-auto px-4 py-8 md:px-6 flex flex-col gap-6 min-h-screen">
+      <div className="relative z-10 w-full max-w-md sm:max-w-lg mx-auto px-4 pt-6 pb-8 sm:px-6 sm:pt-10 flex flex-col gap-4 sm:gap-6 min-h-screen">
         {/* Share Button (Top Right alignment) */}
         <motion.div 
           className="flex justify-end w-full"
@@ -73,7 +75,7 @@ export default function Home() {
 
         {/* Responsive Content Section */}
         <div className="flex flex-col gap-6 w-full items-stretch justify-center">
-          {/* Left Column: Profile Card */}
+          {/* Profile Card */}
           <ProfileCard
             name={profile.name}
             role={profile.role}
@@ -83,7 +85,7 @@ export default function Home() {
             variants={cardVariants}
           />
 
-          {/* Right Column: Links List */}
+          {/* Links List */}
           <LinksList
             links={links}
             variants={cardVariants}
@@ -93,7 +95,7 @@ export default function Home() {
         </div>
 
         <motion.hr 
-          className="border-white/10 w-full"
+          className="border-emerald-500/10 w-full"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.5 }}

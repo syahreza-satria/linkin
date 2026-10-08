@@ -24,7 +24,7 @@ export default function ShareButton() {
         className={`flex items-center gap-2 px-4 py-2 rounded-full cursor-pointer border text-xs sm:text-sm font-medium transition-colors duration-300 backdrop-blur-xl shadow-md ${
           copied
             ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
-            : "bg-white/10 border-white/15 text-white hover:bg-white/20 hover:border-white/30"
+            : "bg-white/5 border-white/10 text-white hover:bg-emerald-500/10 hover:border-emerald-500/40"
         }`}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
@@ -51,7 +51,7 @@ export default function ShareButton() {
               transition={{ duration: 0.15 }}
               className="flex items-center gap-1.5"
             >
-              <FaShare className="size-3.5 text-zinc-300" />
+              <FaShare className="size-3.5 text-emerald-400" />
               <span>Share Link</span>
             </motion.span>
           )}

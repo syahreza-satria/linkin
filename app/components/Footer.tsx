@@ -15,16 +15,16 @@ const Footer = () => {
             repeat: Infinity,
             ease: "easeInOut"
           }}
-          className="text-red-500 inline-block"
+          className="text-emerald-500 inline-block"
         >
-          <FaHeart className="size-3.5 fill-rose-500" />
+          <FaHeart className="size-3.5 fill-emerald-500" />
         </motion.span>
         <span>by</span>
         <a
           href="https://syahreza-satria.xyz"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-zinc-300 hover:text-white transition-colors duration-300 font-semibold underline decoration-zinc-700 hover:decoration-white underline-offset-4"
+          className="text-zinc-300 hover:text-emerald-300 transition-colors duration-300 font-semibold underline decoration-emerald-900 hover:decoration-emerald-400 underline-offset-4"
         >
           Syahreza Satria
         </a>
