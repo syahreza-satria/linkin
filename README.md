@@ -16,8 +16,6 @@
 
 ## ✨ Key Features
 
-- **Ambient Background Rays (SideRays)**: A premium background layout with dynamic ray animations that add depth and a modern aesthetic.
-- **Glowing Text Effects (ShinyText)**: Sleek, shimmering text animations to highlight your job role and grab visitors' attention.
 - **Lightbox Avatar Preview**: Tap or click the profile picture to view a larger version in a smooth, spring-animated modal backdrop.
 - **Quick Share Button**: Seamless integration with the browser's native Web Share API, enabling users to share your link hub in a single click.
 - **SEO & Metadata Optimization**: Loaded with rich OpenGraph tags, Twitter Cards, search engine directives, and structured JSON-LD schemas (`ProfilePage` & `Person`) for maximum search visibility.
@@ -30,9 +28,8 @@
 
 ### Frontend
 - **Core Framework**: [Next.js v16](https://nextjs.org/) (App Router, React 19, TypeScript)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) (configured via `@tailwindcss/postcss`) & [tailwindcss-animate](https://github.com/jamiebuilds/tailwindcss-animate)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) (configured via `@tailwindcss/postcss`)
 - **Animation & Motion**: [Motion](https://motion.dev/) (Framer Motion)
-- **Graphics/WebGL**: [Three.js](https://threejs.org/) & [OGL](https://github.com/oopsa/ogl) (includes `LiquidEther.tsx` component for experimental fluid-simulation backgrounds)
 - **Icon Libraries**: [React Icons](https://react-icons.github.io/react-icons/) (FontAwesome 6 & Ionicons) & [Lucide React](https://lucide.dev/)
 
 ### Tools & Infrastructure
@@ -156,11 +153,7 @@ link/
 │   │   └── global.d.ts       # Global TypeScript declarations
 │   ├── globals.css           # Global Tailwind CSS v4 styles
 │   ├── layout.tsx            # Main layout (Fonts, SEO tags, JSON-LD Schema, Vercel Analytics)
-│   └── page.tsx              # Main entry page containing layout and background rays
-├── components/               # Global components and high-end visual effects
-│   ├── LiquidEther.tsx       # Experimental interactive WebGL fluid background
-│   ├── ShinyText.tsx         # Shimmering text overlay effect
-│   └── SideRays.tsx          # Glowing light rays background visual
+│   └── page.tsx              # Main entry page layout
 ├── public/                   # Static assets (images, favicon, manifest)
 ├── package.json              # Package manifest and build scripts
 └── tsconfig.json             # TypeScript compiler settings

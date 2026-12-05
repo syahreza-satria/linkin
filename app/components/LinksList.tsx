@@ -1,39 +1,39 @@
 "use client";
 
+import { ElementType } from "react";
 import LinkCard from "./LinkCard";
-import { motion } from "motion/react";
+import { motion, Variants } from "motion/react";
 
 interface LinkItem {
   title: string;
   url: string;
-  icon: any;
+  icon: ElementType;
   isHighlighted?: boolean;
+  previewImage?: string;
 }
 
 interface LinksListProps {
   links: LinkItem[];
-  variants?: any;
-  listVariants?: any;
-  itemVariants?: any;
+  variants?: Variants;
+  listVariants?: Variants;
+  itemVariants?: Variants;
 }
 
 export default function LinksList({
   links,
   variants,
   listVariants,
-  itemVariants
+  itemVariants,
 }: LinksListProps) {
   return (
-    <motion.div
-      className="py-2 flex flex-col justify-center w-full gap-4"
+    <motion.section
+      aria-label="Links"
+      className="flex flex-col justify-center w-full"
       variants={variants}
       initial="hidden"
       animate="visible"
       transition={{ delay: 0.1 }}
     >
-      <h2 className="flex items-center gap-3 text-[11px] font-bold text-emerald-400/80 uppercase tracking-[0.25em] mb-1 before:h-px before:flex-1 before:bg-gradient-to-r before:from-transparent before:to-emerald-500/30 after:h-px after:flex-1 after:bg-gradient-to-l after:from-transparent after:to-emerald-500/30">
-        Featured Links
-      </h2>
       <motion.div
         className="flex flex-col gap-3.5 sm:gap-4 w-full"
         variants={listVariants}
@@ -42,15 +42,16 @@ export default function LinksList({
       >
         {links.map((link, index) => (
           <motion.div key={index} variants={itemVariants}>
-            <LinkCard 
-              title={link.title} 
-              url={link.url} 
-              icon={link.icon} 
-              isHighlighted={link.isHighlighted} 
+            <LinkCard
+              title={link.title}
+              url={link.url}
+              icon={link.icon}
+              isHighlighted={link.isHighlighted}
+              previewImage={link.previewImage}
             />
           </motion.div>
         ))}
       </motion.div>
-    </motion.div>
+    </motion.section>
   );
 }

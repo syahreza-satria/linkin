@@ -1,5 +1,6 @@
+import { ElementType } from "react";
 import { Globe } from "lucide-react";
-import { FaBowlFood, FaDiscord, FaGithub, FaInstagram, FaLinkedin, FaThreads, FaTiktok, FaYoutube, FaRegNewspaper  } from "react-icons/fa6";
+import { FaBowlFood, FaDiscord, FaGithub, FaInstagram, FaLinkedin, FaThreads, FaTiktok, FaYoutube, FaRegNewspaper } from "react-icons/fa6";
 import { IoIosMail } from "react-icons/io";
 
 export const profile = {
@@ -47,53 +48,27 @@ export const social = [
   },
 ];
 
-export const links = [
+export interface LinkData {
+  title: string;
+  url: string;
+  icon: ElementType;
+  isHighlighted?: boolean;
+  /** Optional local path (e.g. "/previews/portfolio.png") or URL to override Open Graph preview */
+  previewImage?: string;
+}
+
+export const links: LinkData[] = [
   {
-    title: "Mie Ayam Production",
-    url: "https://mie-ayam-production.vercel.app/",
-    icon: FaBowlFood,
+    title: "Developer Portofolio",
+    url: "https://syahreza-satria.ai.id/",
+    icon: Globe,
+    isHighlighted: true,
   },
   {
     title: "Discord Server",
-    url: "https://discord.gg/zjacHr23yt",
+    url: "https://discord.gg/BvjAgC4bBQ/",
     icon: FaDiscord,
-  },
-  {
-    title: "Developer Portofolio",
-    url: "https://syahreza-satria.xyz",
-    icon: Globe,
-    isHighlighted: true,
-  },
-  {
-    title: "Photography",
-    url: "https://instagram.com/pixbyez/",
-    icon: FaInstagram,
-    isHighlighted: true,
-  },
-  {
-    title: "Rakit CV",
-    url: "https://rakitcv.syahreza-satria.xyz/",
-    icon: FaRegNewspaper ,
     isHighlighted: false,
   },
-  {
-    title: "UangkuApp",
-    url: "https://script.google.com/macros/s/AKfycbxvLs-pq15ZO0HWHKIM8CPRxNcHq40e4yNypetxK-4MVmVx6OxWZ4-5sk0z2qzqarz0/exec",
-    icon: Globe,
-  },
-  {
-    title: "GaweTools",
-    url: "https://gawetools.vercel.app/",
-    icon: Globe,
-  },
-  {
-    title: "Local Taste Coffee Website",
-    url: "https://localtastecoffee.my.id/",
-    icon: Globe,
-  },
-  {
-    title: "Learn Japanese Web",
-    url: "https://syahreza-satria.github.io/learn-japanese/",
-    icon: Globe,
-  },
+
 ];

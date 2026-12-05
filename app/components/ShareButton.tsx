@@ -1,58 +1,81 @@
 "use client";
 
-import { useState } from "react";
-import { FaShare, FaCheck } from "react-icons/fa6";
-import { motion, AnimatePresence } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { Share, Check } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+
+const SHARE_URL = "https://link.syahreza-satria.ai.id/";
 
 export default function ShareButton() {
   const [copied, setCopied] = useState(false);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleCopy = () => {
-    if (typeof window !== "undefined") {
-      navigator.clipboard.writeText(window.location.href);
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(SHARE_URL);
+      setCopied(true);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      timeoutRef.current = setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch {
+      // Clipboard access may be blocked in unsupported contexts
     }
-    setCopied(true);
-    setTimeout(() => {
-      setCopied(false);
-    }, 2000);
   };
 
   return (
     <div className="relative flex items-center">
+      <AnimatePresence>
+        {copied && (
+          <motion.span
+            initial={{ opacity: 0, x: 6 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 6 }}
+            transition={{ duration: 0.15 }}
+            className="mr-2 px-2.5 py-1 rounded-full bg-neutral-900 border border-white/15 text-[11px] font-medium text-white whitespace-nowrap"
+          >
+            Copied!
+          </motion.span>
+        )}
+      </AnimatePresence>
+
       <motion.button
+        type="button"
         onClick={handleCopy}
-        className={`flex items-center gap-2 px-4 py-2 rounded-full cursor-pointer border text-xs sm:text-sm font-medium transition-colors duration-300 backdrop-blur-xl shadow-md ${
-          copied
-            ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
-            : "bg-white/5 border-white/10 text-white hover:bg-emerald-500/10 hover:border-emerald-500/40"
-        }`}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
+        aria-label="Share link"
+        title="Copy link"
+        className="flex items-center justify-center w-10 h-10 rounded-full bg-neutral-950/80 hover:bg-neutral-900 border border-white/15 hover:border-white/30 text-white cursor-pointer transition-colors duration-200"
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.94 }}
       >
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {copied ? (
             <motion.span
               key="copied"
-              initial={{ scale: 0.8, opacity: 0 }}
+              initial={{ scale: 0.75, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
+              exit={{ scale: 0.75, opacity: 0 }}
               transition={{ duration: 0.15 }}
-              className="flex items-center gap-1.5"
+              className="flex items-center justify-center"
             >
-              <FaCheck className="size-3.5" />
-              <span>Copied!</span>
+              <Check className="w-[18px] h-[18px] text-white" strokeWidth={2} />
             </motion.span>
           ) : (
             <motion.span
               key="share"
-              initial={{ scale: 0.8, opacity: 0 }}
+              initial={{ scale: 0.75, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
+              exit={{ scale: 0.75, opacity: 0 }}
               transition={{ duration: 0.15 }}
-              className="flex items-center gap-1.5"
+              className="flex items-center justify-center"
             >
-              <FaShare className="size-3.5 text-emerald-400" />
-              <span>Share Link</span>
+              <Share className="w-[18px] h-[18px] text-white" strokeWidth={1.75} />
             </motion.span>
           )}
         </AnimatePresence>
