@@ -20,24 +20,47 @@ function getHostname(url: string): string {
   }
 }
 
-function getOpenGraphImageUrl(url: string): string {
-  return `/api/og?url=${encodeURIComponent(url)}`;
-}
-
 interface PreviewFrameProps {
-  src: string;
+  targetUrl: string;
+  previewImage?: string;
   title: string;
   hostname: string;
   icon: ElementType;
 }
 
 const PreviewFrame: React.FC<PreviewFrameProps> = ({
-  src,
+  targetUrl,
+  previewImage,
   title,
   hostname,
   icon: Icon,
 }) => {
+  const [resolvedSrc, setResolvedSrc] = useState<string | null>(
+    previewImage ?? null
+  );
   const [status, setStatus] = useState<"loading" | "loaded" | "error">("loading");
+
+  useEffect(() => {
+    if (previewImage) return;
+
+    const controller = new AbortController();
+
+    fetch(`/api/og?url=${encodeURIComponent(targetUrl)}&format=json`, {
+      signal: controller.signal,
+    })
+      .then(async (res) => {
+        if (!res.ok) throw new Error("No embed image");
+        const data = (await res.json()) as { imageUrl?: string };
+        if (!data.imageUrl) throw new Error("Missing imageUrl");
+        setResolvedSrc(data.imageUrl);
+      })
+      .catch((err) => {
+        if (err instanceof Error && err.name === "AbortError") return;
+        setStatus("error");
+      });
+
+    return () => controller.abort();
+  }, [targetUrl, previewImage]);
 
   if (status === "error") {
     return (
@@ -74,16 +97,18 @@ const PreviewFrame: React.FC<PreviewFrameProps> = ({
           </span>
         </div>
       )}
-      <img
-        src={src}
-        alt={`${title} preview`}
-        loading="lazy"
-        onLoad={(e) => {
-          setStatus(e.currentTarget.naturalWidth === 0 ? "error" : "loaded");
-        }}
-        onError={() => setStatus("error")}
-        className="relative z-10 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-      />
+      {resolvedSrc && (
+        <img
+          src={resolvedSrc}
+          alt={`${title} preview`}
+          loading="lazy"
+          onLoad={(e) => {
+            setStatus(e.currentTarget.naturalWidth === 0 ? "error" : "loaded");
+          }}
+          onError={() => setStatus("error")}
+          className="relative z-10 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+        />
+      )}
     </>
   );
 };
@@ -98,7 +123,6 @@ const FeaturedLinkCard: React.FC<LinkCardProps> = ({
   const [copied, setCopied] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const previewSrc = previewImage || getOpenGraphImageUrl(url);
   const hostname = getHostname(url);
 
   useEffect(() => {
@@ -141,8 +165,9 @@ const FeaturedLinkCard: React.FC<LinkCardProps> = ({
         {/* Preview Frame */}
         <div className="relative w-full aspect-[16/10] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-neutral-900 border border-white/[0.06]">
           <PreviewFrame
-            key={previewSrc}
-            src={previewSrc}
+            key={`${url}-${previewImage ?? ""}`}
+            targetUrl={url}
+            previewImage={previewImage}
             title={title}
             hostname={hostname}
             icon={Icon}

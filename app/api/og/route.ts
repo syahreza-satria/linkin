@@ -26,17 +26,23 @@ function extractMetaImage(html: string): string | null {
   return null;
 }
 
-function redirectWithCache(imageUrl: string) {
+const CACHE_HEADERS = {
+  "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
+};
+
+function respondWithImage(imageUrl: string, asJson: boolean) {
+  if (asJson) {
+    return NextResponse.json({ imageUrl }, { headers: CACHE_HEADERS });
+  }
   return NextResponse.redirect(imageUrl, {
     status: 307,
-    headers: {
-      "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
-    },
+    headers: CACHE_HEADERS,
   });
 }
 
 export async function GET(request: NextRequest) {
   const targetUrl = request.nextUrl.searchParams.get("url");
+  const asJson = request.nextUrl.searchParams.get("format") === "json";
 
   if (!targetUrl || !links.some((link) => link.url === targetUrl)) {
     return NextResponse.json({ error: "Invalid URL" }, { status: 400 });
@@ -60,18 +66,18 @@ export async function GET(request: NextRequest) {
       if (!rawImage) {
         return NextResponse.json(
           { error: "No embed image found" },
-          { status: 404 }
+          { status: 404, headers: CACHE_HEADERS }
         );
       }
 
       const resolved = new URL(rawImage, targetUrl);
       if (resolved.protocol === "http:" || resolved.protocol === "https:") {
-        return redirectWithCache(resolved.toString());
+        return respondWithImage(resolved.toString(), asJson);
       }
 
       return NextResponse.json(
         { error: "Invalid embed image URL" },
-        { status: 404 }
+        { status: 404, headers: CACHE_HEADERS }
       );
     }
   } catch {
@@ -95,7 +101,7 @@ export async function GET(request: NextRequest) {
       if (embedUrl) {
         const resolved = new URL(embedUrl);
         if (resolved.protocol === "http:" || resolved.protocol === "https:") {
-          return redirectWithCache(resolved.toString());
+          return respondWithImage(resolved.toString(), asJson);
         }
       }
     }
@@ -103,5 +109,8 @@ export async function GET(request: NextRequest) {
     // Fall through to 404 so client displays placeholder
   }
 
-  return NextResponse.json({ error: "No embed image found" }, { status: 404 });
+  return NextResponse.json(
+    { error: "No embed image found" },
+    { status: 404, headers: CACHE_HEADERS }
+  );
 }

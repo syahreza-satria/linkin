@@ -23,7 +23,7 @@ export const social = [
   },
   {
     platform: "Threads",
-    url: "https://www.threads.com/@syahreza_satria",
+    url: "https://www.threads.com/@syahreza__satria",
     icon: FaThreads,
   },
   {
