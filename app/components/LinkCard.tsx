@@ -82,9 +82,7 @@ const PreviewFrame: React.FC<PreviewFrameProps> = ({
           setStatus(e.currentTarget.naturalWidth === 0 ? "error" : "loaded");
         }}
         onError={() => setStatus("error")}
-        className={`w-full h-full object-cover object-top transition-all duration-500 group-hover:scale-[1.02] ${
-          status === "loaded" ? "opacity-100" : "opacity-0"
-        }`}
+        className="relative z-10 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
       />
     </>
   );

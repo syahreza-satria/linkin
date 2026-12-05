@@ -30,7 +30,7 @@ function redirectWithCache(imageUrl: string) {
   return NextResponse.redirect(imageUrl, {
     status: 307,
     headers: {
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
     },
   });
 }
@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
         Accept: "text/html,application/xhtml+xml",
       },
       signal: AbortSignal.timeout(5000),
-      next: { revalidate: 3600 },
+      next: { revalidate: 60 },
     });
 
     if (response.ok) {
@@ -83,7 +83,7 @@ export async function GET(request: NextRequest) {
       `https://api.microlink.io/?url=${encodeURIComponent(targetUrl)}`,
       {
         signal: AbortSignal.timeout(5000),
-        next: { revalidate: 3600 },
+        next: { revalidate: 60 },
       }
     );
 
