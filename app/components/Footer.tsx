@@ -21,7 +21,7 @@ const Footer = () => {
         </motion.span>
         <span>by</span>
         <a
-          href="https://syahreza-satria.xyz"
+          href="https://syahreza-satria.ai.id"
           target="_blank"
           rel="noopener noreferrer"
           className="text-neutral-300 hover:text-white transition-colors duration-300 font-semibold underline decoration-white/20 hover:decoration-white/60 underline-offset-4"
@@ -30,7 +30,7 @@ const Footer = () => {
         </a>
       </div>
       <p className="text-[10px] text-neutral-600 uppercase tracking-widest mt-1">
-        &copy; 2026 Link &bull; All Rights Reserved
+        &copy; 2026 Syahreza Satria - Links &bull; All Rights Reserved
       </p>
     </footer>
   );

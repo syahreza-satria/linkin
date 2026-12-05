@@ -25,7 +25,7 @@ All profile info, social icons, and link cards are data in [app/src/data.ts](app
 - All UI components live under `app/components/` (ProfileCard, LinksList, LinkCard, ShareButton, Social, Footer).
 
 ### SEO / metadata (hardcoded, separate from data.ts)
-[app/layout.tsx](app/layout.tsx) hardcodes the site URL (`https://link.syahreza-satria.xyz`), OpenGraph/Twitter metadata, and the JSON-LD `ProfilePage`/`Person` schema, including its own `sameAs` social URL list. [app/sitemap.ts](app/sitemap.ts) and [app/robots.ts](app/robots.ts) also hardcode the base URL. These do **not** derive from `data.ts`, so when changing name, role, avatar, or social URLs, update `layout.tsx` too. The avatar is referenced as `/avatar.webp?v=1` (bump the `v` query to bust caches after replacing `public/avatar.webp`; it appears in `data.ts` and `layout.tsx`).
+[app/layout.tsx](app/layout.tsx) hardcodes the site URL (`https://link.syahreza-satria.ai.id`), OpenGraph/Twitter metadata, and the JSON-LD `ProfilePage`/`Person` schema, including its own `sameAs` social URL list. [app/sitemap.ts](app/sitemap.ts) and [app/robots.ts](app/robots.ts) also hardcode the base URL. These do **not** derive from `data.ts`, so when changing name, role, avatar, or social URLs, update `layout.tsx` too. The avatar is referenced as `/avatar.webp?v=1` (bump the `v` query to bust caches after replacing `public/avatar.webp`; it appears in `data.ts` and `layout.tsx`).
 
 ## Notes
 - README.md is in English and describes features and setup; the site language is Indonesian (`<html lang="id">`).
