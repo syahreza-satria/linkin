@@ -35,10 +35,10 @@ export const metadata: Metadata = {
     siteName: "Syahreza Satria Alfath Link",
     images: [
       {
-        url: "/avatar.webp?v=1",
-        width: 500,
-        height: 500,
-        alt: "Syahreza Satria Alfath",
+        url: "/embed-image.png",
+        width: 1733,
+        height: 907,
+        alt: "Link - Syahreza Satria Alfath",
       },
     ],
   },
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Link - Syahreza Satria Alfath",
     description: "Digital Creator | Web Developer | UI Designer. Connect with Syahreza Satria's social links, portfolios, and projects.",
-    images: ["/avatar.webp?v=1"],
+    images: ["/embed-image.png"],
   },
   alternates: {
     canonical: "https://link.syahreza-satria.xyz/",
